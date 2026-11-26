@@ -31,22 +31,8 @@ from sklearn.preprocessing import StandardScaler
 ROOT = Path(__file__).resolve().parent
 MODELS_DIR = ROOT / "models"
 
-# Configuration propre à ce projet (deux jeux, deux modèles par fichier).
+# Configuration propre à ce projet (trois jeux, deux modèles par fichier).
 DATASETS = {
-    "Graines de blé (TP initial)": {
-        "file": "wheat_seeds_dataset.csv",
-        "model": "graines_ble_tp_initial_segments.joblib",
-        "drop": [],
-        "transform": "none",
-        "scale": False,
-        "unit": "graine",
-        "sentence": "Cette graine appartient au cluster : **{}**",
-        "names": {
-            "kmeans": {0: "très larges", 1: "moyennes", 2: "fines", 3: "larges"},
-            "cah": {0: "très larges", 1: "fines", 2: "larges", 3: "fines atypiques"},
-        },
-        "info": "Ancien TP : 4 classes sur les valeurs brutes (aucune standardisation).",
-    },
     "Graines de blé": {
         "file": "wheat_seeds_dataset.csv",
         "model": "graines_ble_segments.joblib",
@@ -58,6 +44,7 @@ DATASETS = {
             "kmeans": {0: "graines larges", 1: "graines fines"},
             "cah": {0: "graines fines", 1: "graines larges"},
         },
+        "ref": None,
         "info": "210 graines, 7 mesures morphologiques. K-means et CAH (Ward), 2 classes.",
     },
     "Clients grossistes": {
@@ -71,7 +58,34 @@ DATASETS = {
             "kmeans": {0: "profil frais / Horeca", 1: "profil épicerie / Retail"},
             "cah": {0: "profil épicerie / Retail", 1: "profil frais / Horeca"},
         },
+        "ref": "Channel",
         "info": "440 clients, 6 dépenses annuelles. log1p + standardisation, 2 classes.",
+    },
+    "Publications Facebook": {
+        "file": "Live_20210128.csv",
+        "model": "publications_facebook_segments.joblib",
+        "drop": [
+            "status_id", "status_type", "status_published", "num_reactions",
+        ],
+        "transform": "log1p",
+        "unit": "publication",
+        "sentence": "Cette publication appartient au cluster : **{}**",
+        "names": {
+            "kmeans": {
+                0: "vidéos très commentées",
+                1: "publications virales",
+                2: "photos avec likes",
+                3: "engagement faible",
+            },
+            "cah": {
+                0: "engagement faible",
+                1: "réactions positives",
+                2: "vidéos très partagées",
+                3: "publications virales",
+            },
+        },
+        "ref": "status_type",
+        "info": "7 050 publications, 8 compteurs d'engagement. log1p + standardisation, 4 classes.",
     },
 }
 
@@ -363,10 +377,12 @@ with tab_eval:
     km_eval, cah_eval, _, _ = predict(x_eval, state)
     extras = [c for c in df_eval.columns if c not in state["features"]]
     options = ["Aucune"] + extras
+    defaut_ref = cfg.get("ref")
+    index_ref = options.index(defaut_ref) if defaut_ref in options else 0
     ref = st.selectbox(
         "Variable de référence (optionnelle)",
         options,
-        index=options.index("Channel") if "Channel" in extras else 0,
+        index=index_ref,
         key=f"ref_eval_{choix}",
     )
 
@@ -420,8 +436,8 @@ with tab_eval:
     with ong2:
         if ref == "Aucune":
             st.info(
-                "Choisissez `Channel` (grossistes) ou une autre colonne pour comparer "
-                "les clusters à des catégories connues."
+                "Choisissez `Channel` (grossistes), `status_type` (Facebook) ou une autre "
+                "colonne pour comparer les clusters à des catégories connues."
             )
         else:
             y = pd.factorize(df_eval[ref])[0]
