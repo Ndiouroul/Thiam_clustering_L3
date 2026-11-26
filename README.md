@@ -10,9 +10,9 @@ Projet personnel inspiré d'un TP de segmentation : deux jeux de données, deux 
 - `Copie de Kmeans_On_Wheat_Seeds_Dataset.ipynb` : ancienne version du TP graines, non utilisée par l'app. Elle s'exécute aussi en local (Drive et Yellowbrick remplacés par un repli sur le CSV et un calcul direct de l'inertie).
 - `wheat_seeds_dataset.csv`, `Wholesale customers data.csv` : jeux UCI utilisés pour l'entraînement.
 - `models/` : **un fichier par notebook exécuté**, soit 3 modèles :
-  `seeds_tp_segments.joblib` (ancien TP, 4 classes sur valeurs brutes),
-  `seeds_segments.joblib` (graines standardisées, 2 classes) et
-  `wholesale_segments.joblib` (grossistes, 2 classes). Chacun contient K-means + CAH et leurs métriques.
+  `graines_ble_tp_initial_segments.joblib` (ancien TP, 4 classes sur valeurs brutes),
+  `graines_ble_segments.joblib` (graines standardisées, 2 classes) et
+  `clients_grossistes_segments.joblib` (grossistes, 2 classes). Chacun contient K-means + CAH et leurs métriques.
 - `streamlit_app.py` : application de prédiction et d'évaluation.
 - `requirements.txt` : dépendances.
 

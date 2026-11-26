@@ -35,7 +35,7 @@ MODELS_DIR = ROOT / "models"
 DATASETS = {
     "Graines de blé (TP initial)": {
         "file": "wheat_seeds_dataset.csv",
-        "model": "seeds_tp_segments.joblib",
+        "model": "graines_ble_tp_initial_segments.joblib",
         "drop": [],
         "transform": "none",
         "scale": False,
@@ -49,7 +49,7 @@ DATASETS = {
     },
     "Graines de blé": {
         "file": "wheat_seeds_dataset.csv",
-        "model": "seeds_segments.joblib",
+        "model": "graines_ble_segments.joblib",
         "drop": [],
         "transform": "none",
         "unit": "graine",
@@ -62,7 +62,7 @@ DATASETS = {
     },
     "Clients grossistes": {
         "file": "Wholesale customers data.csv",
-        "model": "wholesale_segments.joblib",
+        "model": "clients_grossistes_segments.joblib",
         "drop": ["Channel", "Region"],
         "transform": "log1p",
         "unit": "client",
